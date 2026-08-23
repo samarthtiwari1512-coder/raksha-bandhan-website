@@ -1,0 +1,571 @@
+/* ============================================================
+   THREADS THAT NEVER BREAK — Design System (v3 – Dark Cinematic Luxury)
+   ============================================================ */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  /* Core Palette — Bright Festive */
+  --bg-primary: #FCF5EB;
+  --bg-secondary: #FDFBF4;
+  --bg-tertiary: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+
+  --gold: #D4A843;
+  --gold-bright: #EBB432;
+  --gold-dim: #B38F36;
+  --gold-muted: rgba(212, 168, 67, 0.6);
+
+  --champagne: #F8F1E1;
+  --champagne-soft: #D4C4A8;
+  --warm-white: #FFFFFF;
+  --pearl: #FFFFFF;
+
+  --deep-maroon: #5B0E2D;
+  --maroon-soft: #7A133C;
+  --crimson: #5B0E2D;
+  --crimson-soft: rgba(91, 14, 45, 0.15);
+
+  --amber-glow: rgba(212, 168, 67, 0.12);
+  --amber-glow-intense: rgba(212, 168, 67, 0.25);
+
+  /* Legacy compatibility (used by some components) */
+  --cream: #FFFDF8;
+  --cream-light: #FDFBF4;
+  --saffron: #F4900C;
+  --saffron-deep: #D07A0A;
+  --gold-bright-legacy: #EBB432;
+  --royal-blue: #1B3A5C;
+  --warm-bg: #FFFDF8;
+  --warm-bg-mid: #FDFBF4;
+  --warm-bg-deep: #FAFAFA;
+  --emerald: #2E7D32;
+
+  /* Glass — Light glass */
+  --glass-bg: rgba(255, 253, 248, 0.85);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(212, 168, 67, 0.2);
+  --glass-border-hover: rgba(212, 168, 67, 0.4);
+
+  /* Shadows & Glows */
+  --glow-gold: 0 0 20px rgba(212, 168, 67, 0.15), 0 0 50px rgba(212, 168, 67, 0.05);
+  --glow-gold-intense: 0 0 30px rgba(212, 168, 67, 0.3), 0 0 60px rgba(235, 180, 50, 0.1);
+  --glow-saffron: 0 0 20px rgba(244, 144, 12, 0.2), 0 0 50px rgba(244, 144, 12, 0.06);
+  --shadow-soft: 0 8px 32px rgba(91, 14, 45, 0.08);
+  --shadow-deep: 0 20px 60px rgba(91, 14, 45, 0.12);
+  --shadow-card: 0 4px 24px rgba(91, 14, 45, 0.04), 0 1px 4px rgba(91, 14, 45, 0.02);
+
+  /* Typography */
+  --font-heading: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-heading-alt: 'Cormorant Garamond', serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-handwriting: 'Caveat', cursive;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 8rem;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
+  --transition-fast: 200ms var(--ease-smooth);
+  --transition-medium: 400ms var(--ease-smooth);
+  --transition-slow: 800ms var(--ease-smooth);
+
+  /* Layout */
+  --z-background: -1;
+  --z-content: 1;
+  --z-overlay: 10;
+  --z-nav: 50;
+  --z-modal: 100;
+  --z-loader: 1000;
+  --z-cursor: 9999;
+}
+
+/* ---------- Base Reset ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--deep-maroon);
+  background: radial-gradient(circle at center, #FFF8EC 0%, var(--bg-primary) 100%);
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  line-height: 1.6;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Full Screen Utility ---------- */
+.full-screen {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Scene Container ---------- */
+.scene-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ---------- Typography ---------- */
+.heading-cinzel {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.heading-cormorant {
+  font-family: var(--font-heading-alt);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--deep-maroon);
+}
+
+.heading-playfair {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--deep-maroon);
+}
+
+.text-handwriting {
+  font-family: var(--font-handwriting);
+  font-weight: 500;
+  color: var(--champagne-soft);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Glass Card (Dark) ---------- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-medium);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-soft), var(--glow-gold);
+  transform: translateY(-2px);
+}
+
+/* ---------- Buttons ---------- */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.08) 0%, rgba(232, 197, 90, 0.05) 100%);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.03em;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.15) 0%, rgba(232, 197, 90, 0.1) 100%);
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Navigation Arrows (Side) ---------- */
+.slideshow-nav-side {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-nav);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 248, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--deep-maroon);
+  font-size: 1.4rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  box-shadow: var(--shadow-card);
+  font-family: system-ui, sans-serif;
+  line-height: 1;
+}
+
+.slideshow-nav-side.prev {
+  left: 16px;
+}
+
+.slideshow-nav-side.next {
+  right: 16px;
+}
+
+.slideshow-nav-side:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slideshow-nav-side:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.slideshow-nav-side:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ---------- Slide Counter Badge ---------- */
+.slideshow-indicator-badge {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-nav);
+  padding: 6px 16px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Loader Screen ---------- */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+}
+
+.loader-text {
+  font-family: var(--font-heading-alt);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+.loader-progress-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(201, 168, 76, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Scene Fallback Spinner ---------- */
+.scene-fallback {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.scene-fallback .spinner {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(201, 168, 76, 0.1);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* ---------- Canvas Overlay (for 3D scenes on transparent bg) ---------- */
+.canvas-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canvas-overlay canvas {
+  pointer-events: auto;
+}
+
+/* ---------- Decorative Dividers ---------- */
+.divider-gold {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+
+.divider-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin: 1.5rem auto;
+}
+
+.divider-dot::before,
+.divider-dot::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.divider-dot::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ---------- Animations ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(201, 168, 76, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(201, 168, 76, 0.25); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentle-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(15px) rotate(5deg); }
+  75% { transform: translateX(-15px) rotate(-5deg); }
+}
+
+@keyframes typewriter-cursor {
+  0%, 50% { border-color: var(--gold); }
+  51%, 100% { border-color: transparent; }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.4);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--champagne);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .slideshow-nav-side {
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+  }
+
+  .slideshow-nav-side.prev {
+    left: 8px;
+  }
+
+  .slideshow-nav-side.next {
+    right: 8px;
+  }
+
+  .slideshow-indicator-badge {
+    bottom: 16px;
+    right: 16px;
+    font-size: 0.65rem;
+  }
+
+  .btn-gold {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .slideshow-nav-side {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+}
+
+@keyframes wobble-shake {
+  0%   { transform: translate(0, 0) rotate(0); }
+  25%  { transform: translate(-5px, -2px) rotate(-2deg); }
+  50%  { transform: translate(5px, 2px) rotate(2deg); }
+  75%  { transform: translate(-5px, -2px) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+
+.wobble-shake {
+  animation: wobble-shake 0.3s infinite alternate;
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Global Pause when PhotoViewer is open ---------- */
+.viewer-open * {
+  animation-play-state: paused !important;
+  pointer-events: none !important;
+}
+
+.viewer-open .photo-viewer-modal,
+.viewer-open .photo-viewer-modal * {
+  animation-play-state: running !important;
+  pointer-events: auto !important;
+}
+
+/* Re-enable pointer events for the gramophone specifically if we want music control, 
+   but prompt said "keep music control available if appropriate" - let's keep it simple and freeze everything except modal for now */
